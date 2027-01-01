@@ -91,6 +91,14 @@ details.sub>summary{font-weight:600;font-size:16px}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#F4C95D;flex:none}
 .card h1{letter-spacing:-.02em;font-size:clamp(20px,2.6vw,38px)}
 .card p{color:rgba(255,255,255,.76);font-size:clamp(.8rem,1.05vw,.98rem);max-width:52ch;margin:8px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 2px}
+.stats a{color:rgba(255,255,255,.66);text-decoration:none;font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid transparent}
+.stats a:hover{color:#fff;border-bottom-color:#F4C95D}
+.stats b{font:400 1.45rem/1 "Young Serif",Georgia,serif;color:#fff;display:block;text-transform:none;letter-spacing:0;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips a{font:600 12px Figtree,sans-serif;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:999px;padding:5px 12px}
+.chips a:hover{background:#F4C95D;color:#0B1F4D;border-color:#F4C95D}
+.panel .go{display:inline-block;margin-top:12px;color:#F4C95D;font:600 13px Figtree,sans-serif;text-decoration:none;border-bottom:1px solid rgba(244,201,93,.4)}
 .ctr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .seg{display:inline-flex;gap:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;backdrop-filter:blur(12px)}
 .seg button{flex:none;border:0;background:none;color:rgba(255,255,255,.72);font:600 clamp(11px,1.05vw,13px) Figtree,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -137,6 +145,15 @@ details.sub>summary{font-weight:600;font-size:16px}
 <div class="eyebrow">Atlas genealógico · Maggiulli Cunha</div>
 <h1>De onde vem a família Maggiulli Cunha</h1>
 <p>Planisfério com as rotas da família. Clique em um lugar para ver quem saiu de lá, o que está documentado e o quanto a ligação é segura.</p>
+<div class="stats">
+<a href="#aberto"><b>6</b> famílias</a>
+<a href="#aberto"><b>6</b> gerações</a>
+<a href="#aberto"><b>61</b> documentos com link</a>
+<a href="#buscas"><b>573</b> buscas registradas</a>
+</div>
+<div class="chips">
+<a href="#f-maggiulli">Maggiulli</a><a href="#f-camillo">Camillo</a><a href="#f-cordeiro">Cordeiro</a><a href="#f-pereira">Pereira</a><a href="#f-cunha">Cunha</a><a href="#f-ribeiro">Ribeiro</a>
+</div>
 <div class="ctr">
 <div class="seg" role="group" aria-label="Enquadramento do mapa"><button type="button" id="vW" aria-pressed="true">Mundo completo</button><button type="button" id="vA" aria-pressed="false">Foco Atlântico</button></div>
 <div class="seg"><button type="button" id="zi" aria-label="Aproximar">+</button><button type="button" id="zo" aria-label="Afastar">−</button><button type="button" id="zr">Reset</button></div>
@@ -219,15 +236,15 @@ svg.addEventListener("keydown",e=>{const n=e.target.dataset.n;if(n&&(e.key==="En
  K=1000/(2*.8487*Math.PI),ip=(T,la)=>{la=Math.min(Math.abs(la),90);const i=Math.floor(la/5);if(i>=18)return T[18];return T[i]+(T[i+1]-T[i])*((la-i*5)/5)},
  PJ=(lo,la)=>{const x=.8487*ip(AA,la)*(lo*Math.PI/180)*K+500,y=-(1.3523*ip(BB,la)*K)*(la>=0?1:-1);return[x,y+1.3523*ip(BB,90)*K]};
 const PL=[
-["corato","Corato","Bari, Itália",16.41,41.15,"ok","xix",19,"Onde tudo começa. Michele Maggiulli e Emmanuela Petrone casaram aqui em 1886, ato nº 116, e os oito filhos nasceram aqui entre 1886 e 1901. Savino, o bisavô, nasceu em 25 de fevereiro de 1899, às 2 da manhã. Giovanni, o pai de Michele, era sapateiro; Serafina Ciccolella, costureira.",20,4,"right"],
-["molise","Campobasso","Molise, Itália",14.66,41.56,"pista","xix",0,"A peça que falta. João (Giovanni) Camillo declarou, na carteira de estrangeiro de 1943, ter nascido em 11 de abril de 1884 em Campobasso, filho de Michelangelo Camillo e Angela Antonia. Os 96 livros de nascimento de 1884 da província já foram folheados imagem por imagem, sem achar o ato. A busca segue agora pelos comuni que hoje são de Isernia e que em 1884 ainda eram Campobasso.",-16,-14,"up"],
-["italia","Nápoles, Pisa e Milão","Itália",12.4,43.4,"ok","xx",6,"Os Maggiulli que ficaram na Itália. Vincenzo casou em Nápoles em 1887 com Adelina Abbonda; Michele, comerciante, casou em Pisa em 20 de março de 1921 com Lea Bartorelli; Luigi, mecânico, casou em Milão em 1927 ou 1928 com Concetta Vincitorio. Se há Maggiulli vivos na Toscana e na Lombardia, é por aqui.",2,34,"down"],
-["pt","Portugal","hipótese",-8.6,39.6,"hip","xix",0,"Francisco de Lima Cunha conta que o pai ou o avô dele era português. Nenhum documento confirma isso ainda, e nenhuma região foi apontada. Fica como hipótese até aparecer um papel.",-6,4,"down"],
-["rn","Mossoró e Canguaretama","Rio Grande do Norte",-35.6,-5.9,"prov","xix",3,"De onde vêm os Cordeiro. Antonio Cordeiro de Moura, estivador no porto de Santos, nasceu em Mossoró. O pai, José Cordeiro de Moura, e a mãe, Aquilina Francisca de Moura, aparecem em Canguaretama, onde ele morreu em 1916 ou 1917, aos 60 anos, empregado público.",10,0,"right"],
-["sp","São Paulo e Guarulhos","Brasil",-46.63,-23.55,"ok","xx",8,"A chegada. Os Maggiulli já estavam em São Paulo em agosto de 1904, quando o pequeno José foi enterrado. João Camillo casou com Maria Maggiulli em Guarulhos em 12 de maio de 1906. Em 1912 a família morava no Brás; depois, na Vila Prudente. Michele morreu em 1917 e Emmanuela em 1923.",0,-14,"up"],
-["iguape","Iguape e Pariquera-Açu","São Paulo",-47.56,-24.71,"ok","xx",13,"O lado caiçara. Savino Maggiulli casou com Maria Isabel Pereira no largo da Matriz de Iguape em 18 de novembro de 1933. É a terra dos Pereira, dos Ribeiro e dos Cunha: Claudio Justo Pereira, Balbina, Salvador Braz Ribeiro, Benedita, Domingos de Lima Cunha e Ulesina.",-4,24,"down"],
-["registro","Registro","São Paulo",-47.84,-24.49,"ok","hoje",3,"Para onde foram os Camillo. Maria Maggiulli foi enterrada aqui em 1936 e João Camillo em 1956, com setenta e um anos. Há uma família Camillo inteira em Registro até hoje.",-22,10,"left"],
-["santos","Santos e São Vicente","São Paulo",-46.33,-23.96,"ok","hoje",7,"Onde as duas famílias se encontram. Teresa Cordeiro nasceu em Santos em 1939; Rivaldo Maggiulli e Teresa casaram aqui em 30 de maio de 1964. Savino, alfaiate a vida toda, morreu em São Vicente em 2 de novembro de 1970.",18,4,"right"]];
+["corato","Corato","Bari, Itália",16.41,41.15,"ok","xix",19,"Onde tudo começa. Michele Maggiulli e Emmanuela Petrone casaram aqui em 1886, ato nº 116, e os oito filhos nasceram aqui entre 1886 e 1901. Savino, o bisavô, nasceu em 25 de fevereiro de 1899, às 2 da manhã. Giovanni, o pai de Michele, era sapateiro; Serafina Ciccolella, costureira.",20,4,"right","#f-maggiulli","Maggiulli"],
+["molise","Campobasso","Molise, Itália",14.66,41.56,"pista","xix",0,"A peça que falta. João (Giovanni) Camillo declarou, na carteira de estrangeiro de 1943, ter nascido em 11 de abril de 1884 em Campobasso, filho de Michelangelo Camillo e Angela Antonia. Os 96 livros de nascimento de 1884 da província já foram folheados imagem por imagem, sem achar o ato. A busca segue agora pelos comuni que hoje são de Isernia e que em 1884 ainda eram Campobasso.",-16,-14,"up","#f-camillo","Camillo"],
+["italia","Nápoles, Pisa e Milão","Itália",12.4,43.4,"ok","xx",6,"Os Maggiulli que ficaram na Itália. Vincenzo casou em Nápoles em 1887 com Adelina Abbonda; Michele, comerciante, casou em Pisa em 20 de março de 1921 com Lea Bartorelli; Luigi, mecânico, casou em Milão em 1927 ou 1928 com Concetta Vincitorio. Se há Maggiulli vivos na Toscana e na Lombardia, é por aqui.",2,34,"down","#f-maggiulli","Maggiulli"],
+["pt","Portugal","hipótese",-8.6,39.6,"hip","xix",0,"Francisco de Lima Cunha conta que o pai ou o avô dele era português. Nenhum documento confirma isso ainda, e nenhuma região foi apontada. Fica como hipótese até aparecer um papel.",-6,4,"down","#f-cunha","Cunha"],
+["rn","Mossoró e Canguaretama","Rio Grande do Norte",-35.6,-5.9,"prov","xix",3,"De onde vêm os Cordeiro. Antonio Cordeiro de Moura, estivador no porto de Santos, nasceu em Mossoró. O pai, José Cordeiro de Moura, e a mãe, Aquilina Francisca de Moura, aparecem em Canguaretama, onde ele morreu em 1916 ou 1917, aos 60 anos, empregado público.",10,0,"right","#f-cordeiro","Cordeiro"],
+["sp","São Paulo e Guarulhos","Brasil",-46.63,-23.55,"ok","xx",8,"A chegada. Os Maggiulli já estavam em São Paulo em agosto de 1904, quando o pequeno José foi enterrado. João Camillo casou com Maria Maggiulli em Guarulhos em 12 de maio de 1906. Em 1912 a família morava no Brás; depois, na Vila Prudente. Michele morreu em 1917 e Emmanuela em 1923.",0,-14,"up","#f-maggiulli","Maggiulli"],
+["iguape","Iguape e Pariquera-Açu","São Paulo",-47.56,-24.71,"ok","xx",13,"O lado caiçara. Savino Maggiulli casou com Maria Isabel Pereira no largo da Matriz de Iguape em 18 de novembro de 1933. É a terra dos Pereira, dos Ribeiro e dos Cunha: Claudio Justo Pereira, Balbina, Salvador Braz Ribeiro, Benedita, Domingos de Lima Cunha e Ulesina.",-4,24,"down","#f-pereira","Pereira"],
+["registro","Registro","São Paulo",-47.84,-24.49,"ok","hoje",3,"Para onde foram os Camillo. Maria Maggiulli foi enterrada aqui em 1936 e João Camillo em 1956, com setenta e um anos. Há uma família Camillo inteira em Registro até hoje.",-22,10,"left","#f-camillo","Camillo"],
+["santos","Santos e São Vicente","São Paulo",-46.33,-23.96,"ok","hoje",7,"Onde as duas famílias se encontram. Teresa Cordeiro nasceu em Santos em 1939; Rivaldo Maggiulli e Teresa casaram aqui em 30 de maio de 1964. Savino, alfaiate a vida toda, morreu em São Vicente em 2 de novembro de 1970.",18,4,"right","#f-maggiulli","Maggiulli"]];
 const RT=[["corato","sp"],["molise","sp"],["sp","registro"],["rn","santos"],["iguape","santos"],["sp","santos"],["corato","italia"]];
 const LIVE=["corato","sp","santos"];
 const M=document.getElementById("map");if(!M)return;
@@ -251,7 +268,7 @@ PL.forEach(p=>{const[x,y]=xy(p),g=document.createElementNS(NS,"g");g.setAttribut
 const pick=id=>{const p=by[id];if(!p)return;
  gP.querySelectorAll(".pin").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
  gR.querySelectorAll(".rt").forEach(e=>e.classList.toggle("live",e.dataset.a===id||e.dataset.b===id));
- pbody.innerHTML=`<div class="tag">${p[2]}</div><h3>${p[1]}</h3><p>${p[8]}</p>`;panel.hidden=false};
+ pbody.innerHTML=`<div class="tag">${p[2]}</div><h3>${p[1]}</h3><p>${p[8]}</p>`+(p[12]?`<a class="go" href="${p[12]}">Ver a família ${p[13]} logo abaixo &rarr;</a>`:"");panel.hidden=false};
 gP.addEventListener("click",e=>{const g=e.target.closest(".pin");if(g)pick(g.dataset.id)});
 gP.addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.id)}});
 document.getElementById("pcls").addEventListener("click",()=>{panel.hidden=true});
@@ -269,9 +286,6 @@ document.querySelectorAll(".seg.era button").forEach(b=>b.addEventListener("clic
  const v=b.dataset.e;document.querySelectorAll(".seg.era button").forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
  gP.querySelectorAll(".pin").forEach(g=>g.classList.toggle("dim",v!=="all"&&g.dataset.e!==v))}));
 })();
-{const bA=document.getElementById("bAll"),bO=document.getElementById("bOk"),
- setv=o=>{svg.classList.toggle("only",o);bA.setAttribute("aria-pressed",String(!o));bO.setAttribute("aria-pressed",String(o))};
- bA.addEventListener("click",()=>setv(false));bO.addEventListener("click",()=>setv(true));}
 const B=[["maggiulli","Maggiulli: nove gerações, de Corato a Iguape","Os Maggiulli eram sapateiros em Corato, na Itália. Já estavam em São Paulo em agosto de 1904. O navio e o ano da chegada ainda não apareceram.",
 [["Lonardo Maggiullo e Porzia Rosito","Corato, 1709 e 1711. Só na árvore do Geneanet"],["Vincenzo Maggiullo e Lucrezia Lojodice","Casados em 1773. Ele nas certidões; ela só no Geneanet"],["Giuseppe Maggiulli e Antonia Dove","Nomeados no óbito do filho, em 1907. Já mortos em 1856"],["Giovanni Maggiulli e Serafina Ciccolella","Ele c. 1831-1907, sapateiro. Ela costureira, morta entre 1875 e 1887"],["Michele Maggiulli e Emmanuela Petrone","Casados em Corato, 1886, ato nº 116. Morreram no Brasil, em 1917 e 1923"],["Savino Maggiulli e Maria Isabel Pereira","Casados em Iguape, 18/11/1933"],["Rivaldo Maggiulli e Teresa Cordeiro","Casados em Santos, 30/05/1964"],18,4,"right"],
 ["<b>Savino nasceu em Corato em 25 de fevereiro de 1899, às 2 da manhã.</b> Ato nº 459 do Comune di Corato, filho de Michele e Emmanuela Petrone. Certidão italiana na pasta de cidadania.",
