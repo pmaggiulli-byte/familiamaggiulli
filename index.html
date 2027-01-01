@@ -12,14 +12,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px;margin-bottom:6px}
 p{margin:10px 0;max-width:68ch}a{color:var(--link)}
-.top{background:#153a9e;color:#fff}.top p{color:#dbe6ff}
+.top{background:#0B1F4D;color:#fff;position:relative;padding-top:clamp(24px,3vw,34px)}
+.top::before{content:"";position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,rgba(11,31,77,.92),rgba(11,31,77,0));pointer-events:none}
+.top .in{position:relative}
+.top p{color:rgba(255,255,255,.78)}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:18px 28px;flex-wrap:wrap}
+.hdrL{flex:1 1 360px}
+.hdrL h1{letter-spacing:-.02em}
+.hdrL p{font-size:clamp(.95rem,1.4vw,1rem);max-width:54ch;margin-top:8px}
+.micro{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:12px}
+.hdrR{flex:0 0 auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:100%}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;backdrop-filter:blur(12px);max-width:100%;overflow-x:auto}
+.seg button{flex:none;border:0;background:none;color:rgba(255,255,255,.75);font:600 14px Figtree,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#F4C95D;color:#0B1F4D}
+.note{font-size:13px;color:rgba(255,255,255,.55)!important;max-width:70ch}
 #fan{display:block;width:100%;margin:22px auto 0;max-width:1040px}
-#fan path{stroke:#153a9e;stroke-width:2;cursor:pointer}#fan path:focus-visible{outline:none;stroke:#ffd84d;stroke-width:4}
+#fan path{stroke:#0B1F4D;stroke-width:2;cursor:pointer;transition:opacity .25s}#fan path:focus-visible{outline:none;stroke:#F4C95D;stroke-width:4}
+#fan.only .v,#fan.only .i,#fan.only .x{opacity:.16}
 #fan text{font:500 13px Figtree,sans-serif;text-anchor:middle;pointer-events:none}
-.f{fill:#fff}.v{fill:#9dbdff}.i{fill:#5f86e0}.x{fill:#1d48b8}.on{fill:#ffd84d!important}
-.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;justify-content:center;margin:14px 0}
-.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;background:var(--c);border:1px solid #9dbdff}
-#who{background:#0d2a7a;padding:18px 20px;max-width:760px;margin:auto;min-height:128px}#who strong{font:400 23px/1.15 "Young Serif",serif;display:block}#who p{margin:6px 0 0}
+.f{fill:#fff}.v{fill:#9dbdff}.i{fill:#5f86e0}.x{fill:#1d48b8}.on{fill:#F4C95D!important}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.75rem;color:rgba(255,255,255,.72);margin:0}
+.key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0;background:var(--c);border:1px solid rgba(255,255,255,.35)}
+#who{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;backdrop-filter:blur(12px);padding:18px 20px;max-width:760px;margin:0 auto 14px;min-height:128px}#who strong{font:400 23px/1.15 "Young Serif",serif;display:block}#who p{margin:6px 0 0}
 nav{display:flex;gap:4px 22px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto}nav a{flex:none;padding:10px 0;font-weight:600}
 .alt{background:var(--alt)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;margin-top:22px}
@@ -51,12 +65,23 @@ details.sub>summary{font-weight:600;font-size:16px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="band top"><div class="in">
+<div class="hdr">
+<div class="hdrL">
 <h1>De onde vem a família Maggiulli Cunha</h1>
 <p>Cinco ramos, de Corato, Iguape e, provavelmente, do Rio Grande do Norte. Toque em um pedaço do leque para ver quem é e o quanto a ligação é segura.</p>
+<div class="micro">5 ramos · Itália e Brasil · 6 gerações</div>
+</div>
+<div class="hdrR">
+<div class="seg" role="group" aria-label="O que mostrar no leque">
+<button id="bAll" type="button" aria-pressed="true">Leque completo</button>
+<button id="bOk" type="button" aria-pressed="false">Só o confirmado</button>
+</div>
+<div class="key"><span style="--c:#fff">Confirmado</span><span style="--c:#9dbdff">Provável</span><span style="--c:#5f86e0">Pista</span><span style="--c:#1d48b8">Não se sabe</span></div>
+</div>
+</div>
 <svg id="fan" role="group" aria-label="Leque de antepassados"></svg>
-<div class="key"><span style="--c:#fff">Provado, certo ou confirmado pela família</span><span style="--c:#9dbdff">Provável</span><span style="--c:#5f86e0">Pista</span><span style="--c:#1d48b8">Ainda não se sabe</span></div>
 <div id="who" aria-live="polite"></div>
-<p style="font-size:14px;margin-inline:auto">Cada cor vale só para a ligação da pessoa com o filho ou a filha. Pesquisa de 29/12/2026. De quem está vivo, só aparece o nome.</p>
+<p class="note">Cada cor vale só para a ligação da pessoa com o filho ou a filha. Pesquisa de 29/12/2026. De quem está vivo, só aparece o nome.</p>
 </div></header>
 <nav aria-label="Seções"><a href="#f-maggiulli">Maggiulli</a><a href="#f-camillo">Camillo</a><a href="#f-cordeiro">Cordeiro</a><a href="#f-pereira">Pereira</a><a href="#f-cunha">Cunha</a><a href="#f-ribeiro">Ribeiro</a><a href="#aberto">O que falta</a><a href="#buscas">Buscas feitas</a></nav>
 <section class="band"><div class="in"><h2>As seis famílias</h2><p>Cada família abaixo é uma caixa fechada. Clique para abrir e ver o resumo, a linha do tempo ano a ano e depois a lista completa das pessoas com os links dos documentos.</p></div></section>
@@ -112,6 +137,9 @@ const draw=()=>{const W=svg.clientWidth,Q=W/2-2;if(!W)return;svg.setAttribute("v
  svg.innerHTML=h+t;show(sel)};
 svg.addEventListener("click",e=>{const n=e.target.dataset.n;if(n)show(+n)});
 svg.addEventListener("keydown",e=>{const n=e.target.dataset.n;if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(+n)}});
+{const bA=document.getElementById("bAll"),bO=document.getElementById("bOk"),
+ setv=o=>{svg.classList.toggle("only",o);bA.setAttribute("aria-pressed",String(!o));bO.setAttribute("aria-pressed",String(o))};
+ bA.addEventListener("click",()=>setv(false));bO.addEventListener("click",()=>setv(true));}
 const B=[["maggiulli","Maggiulli: nove gerações, de Corato a Iguape","Os Maggiulli eram sapateiros em Corato, na Itália. Já estavam em São Paulo em agosto de 1904. O navio e o ano da chegada ainda não apareceram.",
 [["Lonardo Maggiullo e Porzia Rosito","Corato, 1709 e 1711. Só na árvore do Geneanet"],["Vincenzo Maggiullo e Lucrezia Lojodice","Casados em 1773. Ele nas certidões; ela só no Geneanet"],["Giuseppe Maggiulli e Antonia Dove","Nomeados no óbito do filho, em 1907. Já mortos em 1856"],["Giovanni Maggiulli e Serafina Ciccolella","Ele c. 1831-1907, sapateiro. Ela costureira, morta entre 1875 e 1887"],["Michele Maggiulli e Emmanuela Petrone","Casados em Corato, 1886, ato nº 116. Morreram no Brasil, em 1917 e 1923"],["Savino Maggiulli e Maria Isabel Pereira","Casados em Iguape, 18/11/1933"],["Rivaldo Maggiulli e Teresa Cordeiro","Casados em Santos, 30/05/1964"]],
 ["<b>Savino nasceu em Corato em 25 de fevereiro de 1899, às 2 da manhã.</b> Ato nº 459 do Comune di Corato, filho de Michele e Emmanuela Petrone. Certidão italiana na pasta de cidadania.",
